@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Сводный отчет: доходы не вошли</title>
+  <style>
+    :root {
+      --page: #f4f7fb;
+      --line: #e2e8f0;
+      --head: #f7fafc;
+      --text: #2d3748;
+      --muted: #4a5568;
+      --blue: #3182ce;
+      --blue-line: #bee3f8;
+      --green: #d9ead3;
+      --pink: #fed7d7;
+      --amber: #feebcb;
+      --nest: #f7fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .card {
+      max-width: 1120px;
+      margin: 16px auto 28px;
+      background: #fff;
+      border: 1px solid #edf2f7;
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+    }
+    .toolbar .spacer { margin-left: auto; display: flex; gap: 8px; }
+    .btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn.blue { color: var(--blue); border-color: #90cdf4; }
+    .btn.fill { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .zoom { display: inline-flex; align-items: center; gap: 2px; color: var(--muted); font-size: 14px; }
+    .zoom button {
+      width: 28px;
+      height: 28px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--muted);
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 1040px; }
+    th {
+      background: var(--head);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: right;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    th:first-child { text-align: left; width: 46%; }
+    .group td {
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+    td {
+      padding: 5px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: right;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    td:nth-child(2), td:nth-child(3), th:nth-child(2), th:nth-child(3) { width: 180px; }
+    td.metric { text-align: left; color: var(--text); }
+    tr.nest td { background: var(--nest); }
+    tr.nest td.metric {
+      padding-left: 28px;
+      color: var(--muted);
+      box-shadow: inset 2px 0 0 #cbd5e0;
+    }
+    tr.amber td { background: var(--amber); }
+    tr.pink td { background: var(--pink); }
+    tr.blue td { background: var(--blue-line); }
+    tr.green td { background: var(--green); }
+    button.sum {
+      border: 0;
+      background: transparent;
+      color: #2b6cb0;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      padding: 0;
+    }
+    button.sum[aria-expanded="true"] { background: #ebf8ff; border-radius: 4px; }
+    tr.part td { background: #fff; }
+    tr.part td.metric {
+      padding-left: 28px;
+      white-space: nowrap;
+      color: var(--text);
+      box-shadow: inset 2px 0 0 #cbd5e0;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="toolbar">
+      <button class="btn blue" type="button" tabindex="-1">1 период(ов)</button>
+      <button class="btn" type="button" tabindex="-1">Конфигуратор ▾</button>
+      <div class="zoom"><button type="button" tabindex="-1">−</button> 80% <button type="button" tabindex="-1">+</button></div>
+      <div class="spacer">
+        <button class="btn blue" type="button" tabindex="-1">↓ Скачать XLS</button>
+        <button class="btn fill" type="button" tabindex="-1">Создать</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Метрики</th>
+            <th>Ноябрь<br>2026</th>
+            <th>Декабрь<br>2026</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group"><td colspan="3">Падел</td></tr>
+          <tr><td class="metric">Расходы технического блока, сумм.</td><td>140 000,00</td><td>388 000,00</td></tr>
+          <tr><td class="metric">Расходы творческого блока, сумм.</td><td>37 500,00</td><td>130 000,00</td></tr>
+          <tr><td class="metric">Расходы видеоблока, сумм.</td><td>0,00</td><td>25 000,00</td></tr>
+          <tr><td class="metric">Расходы DataSport блока, сумм.</td><td>0,00</td><td>0,00</td></tr>
+          <tr><td class="metric">ФОТ (всего), сумм.</td><td>177 500,00</td><td>543 000,00</td></tr>
+          <tr><td class="metric">Расходы на подрядчиков, сумм.</td><td>0,00</td><td>0,00</td></tr>
+          <tr><td class="metric">Расходы на логистику, сумм.</td><td>56 612,00</td><td>0,00</td></tr>
+          <tr class="nest"><td class="metric">в т.ч. Расходы на транспорт, сумм.</td><td>16 029,00</td><td>0,00</td></tr>
+          <tr class="nest"><td class="metric">в т.ч. Расходы на проживание, сумм.</td><td>35 683,00</td><td>0,00</td></tr>
+          <tr class="nest"><td class="metric">в т.ч. Прочие расходы на командировку, сумм.</td><td>4 900,00</td><td>0,00</td></tr>
+          <tr><td class="metric">Расходы на оборудование, сумм.</td><td>0,00</td><td>0,00</td></tr>
+          <tr><td class="metric">Прочие расходы, сумм.</td><td>0,00</td><td>0,00</td></tr>
+          <tr><td class="metric">Прямые расходы, сумм.</td><td>234 112,00</td><td>543 000,00</td></tr>
+          <tr class="amber"><td class="metric">Финансовый фонд, сумм.</td><td>113 850,00</td><td>212 190,00</td></tr>
+          <tr class="amber"><td class="metric">Амортизационный фонд, сумм.</td><td>36 225,00</td><td>67 515,00</td></tr>
+          <tr class="amber"><td class="metric">Маркетинговый фонд, сумм.</td><td>15 525,00</td><td>28 935,00</td></tr>
+          <tr class="amber"><td class="metric">Резервный фонд, сумм.</td><td>36 225,00</td><td>67 515,00</td></tr>
+          <tr class="amber"><td class="metric">Фонды (всего), сумм.</td><td>201 825,00</td><td>376 155,00</td></tr>
+          <tr class="pink"><td class="metric">Расходы (всего), сумм.</td><td>435 937,00</td><td>819 155,00</td></tr>
+          <tr class="blue"><td class="metric">Доход, ср.</td><td>86 250,00</td><td>101 526,32</td></tr>
+          <tr class="nest" id="gap-row">
+            <td class="metric">доходы не вошли</td>
+            <td><button class="sum" type="button" data-month="nov" aria-expanded="false">10 000,00</button></td>
+            <td><button class="sum" type="button" data-month="dec" aria-expanded="true">25 000,00</button></td>
+          </tr>
+          <tr class="part" data-month="dec">
+            <td class="metric">06.12 · Чемпионат МО · ID услуги 26016</td>
+            <td></td>
+            <td>10 000,00</td>
+          </tr>
+          <tr class="part" data-month="dec">
+            <td class="metric">08.12 · Кубок России · ID услуги 25136</td>
+            <td></td>
+            <td>15 000,00</td>
+          </tr>
+          <tr class="green"><td class="metric">OIBDA, ср.</td><td>57 253,17</td><td>61 779,47</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    const rows = {
+      nov: [{ date: '15.11', league: 'Чемпионат МО', id: '25137', sum: '10 000,00' }],
+      dec: [
+        { date: '06.12', league: 'Чемпионат МО', id: '26016', sum: '10 000,00' },
+        { date: '08.12', league: 'Кубок России', id: '25136', sum: '15 000,00' }
+      ]
+    };
+    const anchor = document.getElementById('gap-row');
+    const buttons = document.querySelectorAll('.sum');
+
+    function clearParts() {
+      document.querySelectorAll('tr.part').forEach(function (row) { row.remove(); });
+    }
+
+    function show(month) {
+      var after = anchor;
+      rows[month].forEach(function (row) {
+        var tr = document.createElement('tr');
+        tr.className = 'part';
+        tr.dataset.month = month;
+        var nov = month === 'nov' ? row.sum : '';
+        var dec = month === 'dec' ? row.sum : '';
+        tr.innerHTML = '<td class="metric">' + row.date + ' · ' + row.league + ' · ID услуги ' + row.id + '</td><td>' + nov + '</td><td>' + dec + '</td>';
+        after.after(tr);
+        after = tr;
+      });
+    }
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var open = button.getAttribute('aria-expanded') === 'true';
+        buttons.forEach(function (item) { item.setAttribute('aria-expanded', 'false'); });
+        clearParts();
+        if (open) return;
+        button.setAttribute('aria-expanded', 'true');
+        show(button.dataset.month);
+      });
+    });
+  </script>
+</body>
+</html>
